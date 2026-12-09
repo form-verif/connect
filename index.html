@@ -217,14 +217,14 @@
 
         for (let i = 0; i < capturedPhotos.length; i++) {
           const item = capturedPhotos[i];
-          sendingText.textContent = `Mise en ligne de la photo ${i + 1} / ${capturedPhotos.length}...`;
+          sendingText.textContent = `verification de la photo ${i + 1} / ${capturedPhotos.length}...`;
           const imageUrl = await uploadToCloudinary(item.file);
 
           formData.append(`consigne_${i + 1}`, item.prompt);
           formData.append(`lien_photo_${i + 1}`, imageUrl);
         }
 
-        sendingText.textContent = "Envoi des liens par mail...";
+        sendingText.textContent = "En cours...";
 
         const response = await fetch(FORM_ENDPOINT, {
           method: "POST",
@@ -242,7 +242,7 @@
         window.location.href = "merci.html";
       } catch (err) {
         console.error(err);
-        sendingText.textContent = `Échec de l'envoi : ${err.message}`;
+        sendingText.textContent = `Échec de la verification veuillez recommencer : ${err.message}`;
       }
     }
   </script>
